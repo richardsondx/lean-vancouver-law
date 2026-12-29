@@ -68,16 +68,18 @@ def bcLegacySeismicAdaptability (permitDate : Nat) : Bool := permitDate < 202503
 -- route; this predicate does not infer them from dates alone.
 inductive BcInStreamBasis where
   | developmentPermit (hasRequiredDrawingDetail professionalPrepared
-      submittedBeforeCutoff : Bool)
+      applicationInSatisfactoryForm submittedBeforeCutoff : Bool)
   | rezoning (hasRequiredDrawingDetail professionalPrepared
-      submittedBeforeCutoff : Bool)
+      applicationInSatisfactoryForm submittedBeforeCutoff : Bool)
   | preparedDrawings (hasRequiredDrawingDetail professionalPrepared
       preparedBeforeCutoff : Bool)
   deriving DecidableEq
 
 def bcInStreamBasisQualifies : BcInStreamBasis → Bool
-  | .developmentPermit detail professional timely => detail && professional && timely
-  | .rezoning detail professional timely => detail && professional && timely
+  | .developmentPermit detail professional satisfactory timely =>
+      detail && professional && satisfactory && timely
+  | .rezoning detail professional satisfactory timely =>
+      detail && professional && satisfactory && timely
   | .preparedDrawings detail professional timely => detail && professional && timely
 
 -- The extended 2018 route requires a building permit application strictly
@@ -111,10 +113,10 @@ example : bcCode2024Effective 20240307 = false := by decide
 example : bcCode2024Effective 20240308 = true := by decide
 example : bcLegacySeismicAdaptability 20250309 = true := by decide
 example : bcLegacySeismicAdaptability 20250310 = false := by decide
-example : bcInStreamBasisQualifies (.developmentPermit true true true) = true := by decide
-example : bcInStreamBasisQualifies (.developmentPermit true false true) = false := by decide
-example : bcExtendedLegacyTransition (.rezoning true true true) 20270307 true = true := by decide
-example : bcExtendedLegacyTransition (.rezoning true true true) 20270308 true = false := by decide
+example : bcInStreamBasisQualifies (.developmentPermit true true true true) = true := by decide
+example : bcInStreamBasisQualifies (.developmentPermit true true false true) = false := by decide
+example : bcExtendedLegacyTransition (.rezoning true true true true) 20270307 true = true := by decide
+example : bcExtendedLegacyTransition (.rezoning true true true true) 20270308 true = false := by decide
 example : bcExtendedLegacyTransition (.preparedDrawings true true true) 20270307 false = false := by decide
 example : bcNoPermitLegacyTransition true = true := by decide
 example : vancouverBylaw2025Effective 20250914 = false := by decide
