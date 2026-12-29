@@ -1,5 +1,7 @@
 {
   "repository": "richardsondx/lean-canadian-law",
-  "commit": "e23ccf5e004a3fe64849ae54fb88a873c367bfc2",
-  "description": "Read-only subset of claim catalog and review ledger for Vancouver dependency closure."
+  "catalogCommit": "f014b11e9cf3850fd528ea4aa6886d987f35ea57",
+  "ledgerBranch": "regional-approvals",
+  "ledgerCommit": "ae2b16bf724fc22f407010a24866b602884edc4b",
+  "description": "Read-only Vancouver dependency subset; task catalog and accepted receipts captured from distinct trusted refs."
 }

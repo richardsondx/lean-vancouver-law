@@ -4,14 +4,14 @@ Lean Canadian Law Vancouver source and rule review artifacts for the registered 
 
 ## Review order
 
-The [captured catalog](docs/claim-catalog.json) and [review ledger](docs/regional-reviews.json) come from the central repository at the commit recorded in [snapshot.json](docs/snapshot.json). Run `python3 status.py` to inspect the dependency graph.
+The [captured catalog](docs/claim-catalog.json) is from central `main`; the [accepted review ledger](docs/regional-reviews.json) is from the trusted `regional-approvals` branch. Their exact revisions are recorded separately in [snapshot.json](docs/snapshot.json). Run `python3 status.py` to inspect the dependency graph.
 
-1. Complete both national blocks, `nbc-part9-spatial-separation` and `nbc-part3-fire-protection`.
-2. Complete `bc-building-code-2024` and `van-vbbl-egress` after the national blocks.
+1. Both national blocks, `nbc-part9-spatial-separation` and `nbc-part3-fire-protection`, are accepted through all four layers.
+2. Complete `bc-building-code-2024` and `van-vbbl-egress`; their Text work is now in progress.
 3. Complete `van-zoning-density` after BC applicability and egress.
 4. Complete `van-trees-9958`, `van-energy-step` and `van-heritage` after zoning and the earlier prerequisites.
 
-Each block requires Text, Rules, Logic and Meaning in order. The snapshot records one accepted layer for national Part 9 and no accepted layers for the other seven blocks. The website and central ledger remain unchanged.
+Each block requires Text, Rules, Logic and Meaning in order. The snapshot now records the complete accepted national prerequisites and leaves BC Building Code and the four Vancouver municipal blocks at their actual incomplete state.
 
 ## Files and checks
 
@@ -23,4 +23,4 @@ Run `python3 check_reviews.py` in this directory to compile any embedded Lean ex
 
 The local models check selected provisions and boundary cases. They do not establish complete code, citywide zoning or permit compliance. The C-2A model is limited to that district; the egress, energy, tree and heritage models do not encode every provision/schedule or every discretionary decision. The City source pages and linked PDFs are identified in the Text drafts. Municipal PDF downloads were blocked by the host, so no local byte fingerprints are asserted.
 
-The central workflow requires a matching claim, the correct artifact, review of the final PR head and an accepted merge. Existing drafts may require the independent Review track. The national drafts still call for comparison with pinned implementations. No independent approval or accepted merge is represented by these local files. The site cannot show completion until its review ledger records the required approvals.
+The central workflow requires a matching claim, the correct artifact, an accepted merge and a receipt in its live ledger. The project owner has waived the separate reviewer for the scoped work; that waiver does not remove source, sequencing or exact-revision checks. The site reads the published site-data branch, so local edits do not claim completion there.
