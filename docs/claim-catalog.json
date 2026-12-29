@@ -1,0 +1,95 @@
+{
+  "bc-building-code-2024": {
+    "draft": "untouched",
+    "holder": null,
+    "missing": false,
+    "repo": "lean-british-columbia-law",
+    "requires": [
+      "nbc-part9-spatial-separation",
+      "nbc-part3-fire-protection"
+    ],
+    "review": true
+  },
+  "nbc-part3-fire-protection": {
+    "draft": "claimed",
+    "holder": null,
+    "missing": false,
+    "repo": "lean-canada-building-core",
+    "requires": [],
+    "review": true
+  },
+  "nbc-part9-spatial-separation": {
+    "draft": "done",
+    "holder": null,
+    "missing": false,
+    "repo": "lean-canada-building-core",
+    "requires": [],
+    "review": true
+  },
+  "van-energy-step": {
+    "draft": "untouched",
+    "holder": null,
+    "missing": false,
+    "repo": "lean-vancouver-law",
+    "requires": [
+      "nbc-part9-spatial-separation",
+      "nbc-part3-fire-protection",
+      "bc-building-code-2024",
+      "van-vbbl-egress",
+      "van-zoning-density"
+    ],
+    "review": true
+  },
+  "van-heritage": {
+    "draft": "untouched",
+    "holder": null,
+    "missing": false,
+    "repo": "lean-vancouver-law",
+    "requires": [
+      "nbc-part9-spatial-separation",
+      "nbc-part3-fire-protection",
+      "bc-building-code-2024",
+      "van-vbbl-egress",
+      "van-zoning-density"
+    ],
+    "review": true
+  },
+  "van-trees-9958": {
+    "draft": "done",
+    "holder": null,
+    "missing": false,
+    "repo": "lean-vancouver-law",
+    "requires": [
+      "nbc-part9-spatial-separation",
+      "nbc-part3-fire-protection",
+      "bc-building-code-2024",
+      "van-vbbl-egress",
+      "van-zoning-density"
+    ],
+    "review": true
+  },
+  "van-vbbl-egress": {
+    "draft": "claimed",
+    "holder": null,
+    "missing": false,
+    "repo": "lean-vancouver-law",
+    "requires": [
+      "nbc-part9-spatial-separation",
+      "nbc-part3-fire-protection"
+    ],
+    "review": true
+  },
+  "van-zoning-density": {
+    "draft": "untouched",
+    "holder": null,
+    "missing": false,
+    "repo": "lean-vancouver-law",
+    "requires": [
+      "nbc-part9-spatial-separation",
+      "nbc-part3-fire-protection",
+      "bc-building-code-2024",
+      "van-vbbl-egress"
+    ],
+    "review": true
+  }
+}

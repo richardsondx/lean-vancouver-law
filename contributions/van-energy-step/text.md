@@ -1,0 +1,9 @@
+# Vancouver energy and emissions requirements · Text
+
+**Sources** [VBBL Part 10 consolidated and supporting documents](https://vancouver.ca/home-property-development/large-building-energy-requirements-forms-checklists.aspx) · [VBBL 2025, official edition and errata](https://vancouver.ca/your-government/vancouver-building-bylaw.aspx) · [Home energy requirements and checklist versions](https://vancouver.ca/home-property-development/energy-efficiency-requirements-and-resources-for-homes.aspx)
+
+Part 10 classifies a building or independently functioning portion under 10.2.1 before selecting its applicable measures. Part 3 archetypes use a compliance route involving ASHRAE 90.1, NECB, or the Vancouver Zero Emissions Building Plan (ZEBP); certain low-rise Group C buildings have prescribed and performance paths. Passive House is deemed compliant where the bylaw’s certification/model conditions are met. The code also imposes separate envelope, vestibule, metering, lighting, mechanical, documentation, and airtightness requirements.
+
+Key date changes identified by the City: the low-rise performance-path GHG options changed March 1, 2025; VBBL 2025 Part 10 and the ASHRAE 90.1-2019/NECB 2020 references generally apply from September 15, 2025; embodied-carbon design and documentation became fully required for applications from October 1, 2023. Checklist version is date-sensitive (the City publishes a new checklist for applications after September 1, 2026). Alterations are routed separately under Part 11, including section 11.3.2 for the 2025 bylaw.
+
+The City’s Part 10 excerpts are expressly described as unofficial wording. Use the enacted VBBL and its errata for controlling text; the City’s checklists, modelling guidelines, and policies explain administration and project-specific rezoning conditions but do not replace the bylaw.
