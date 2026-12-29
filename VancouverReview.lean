@@ -61,6 +61,37 @@ def bcCode2024Effective (permitDate : Nat) : Bool := permitDate ≥ 20240308
 -- province's qualifying in-stream transition process.
 def bcLegacySeismicAdaptability (permitDate : Nat) : Bool := permitDate < 20250310
 
+-- B24-10-R2's three alternative in-stream paths for retaining the 2018
+-- seismic/adaptable provisions. `hasRequiredDrawingDetail` means drawings
+-- show dwelling-unit count or dimensions, or structural component/assembly
+-- dimensions. The caller supplies evidence-backed facts for the relevant
+-- route; this predicate does not infer them from dates alone.
+inductive BcInStreamBasis where
+  | developmentPermit (hasRequiredDrawingDetail professionalPrepared
+      submittedBeforeCutoff : Bool)
+  | rezoning (hasRequiredDrawingDetail professionalPrepared
+      submittedBeforeCutoff : Bool)
+  | preparedDrawings (hasRequiredDrawingDetail professionalPrepared
+      preparedBeforeCutoff : Bool)
+  deriving DecidableEq
+
+def bcInStreamBasisQualifies : BcInStreamBasis → Bool
+  | .developmentPermit detail professional timely => detail && professional && timely
+  | .rezoning detail professional timely => detail && professional && timely
+  | .preparedDrawings detail professional timely => detail && professional && timely
+
+-- The extended 2018 route requires a building permit application strictly
+-- before March 8, 2027 and work continuing to completion without interruption
+-- other than stoppages reasonable to the industry.
+def bcExtendedLegacyTransition (basis : BcInStreamBasis)
+    (permitDate : Nat) (continuousToCompletion : Bool) : Bool :=
+  bcInStreamBasisQualifies basis && permitDate < 20270308 && continuousToCompletion
+
+-- Where no building permit is required, the ordinary transition turns on
+-- whether work substantially began before March 10, 2025.
+def bcNoPermitLegacyTransition (workSubstantiallyBeganBeforeCutoff : Bool) : Bool :=
+  workSubstantiallyBeganBeforeCutoff
+
 def vancouverBylaw2025Effective (permitDate : Nat) : Bool := permitDate ≥ 20250915
 
 -- The 2025 VBBL seismic provisions need not apply to permits submitted
@@ -80,6 +111,12 @@ example : bcCode2024Effective 20240307 = false := by decide
 example : bcCode2024Effective 20240308 = true := by decide
 example : bcLegacySeismicAdaptability 20250309 = true := by decide
 example : bcLegacySeismicAdaptability 20250310 = false := by decide
+example : bcInStreamBasisQualifies (.developmentPermit true true true) = true := by decide
+example : bcInStreamBasisQualifies (.developmentPermit true false true) = false := by decide
+example : bcExtendedLegacyTransition (.rezoning true true true) 20270307 true = true := by decide
+example : bcExtendedLegacyTransition (.rezoning true true true) 20270308 true = false := by decide
+example : bcExtendedLegacyTransition (.preparedDrawings true true true) 20270307 false = false := by decide
+example : bcNoPermitLegacyTransition true = true := by decide
 example : vancouverBylaw2025Effective 20250914 = false := by decide
 example : vancouverBylaw2025Effective 20250915 = true := by decide
 example : vancouverOrdinarySeismicTransition 20260914 = true := by decide
